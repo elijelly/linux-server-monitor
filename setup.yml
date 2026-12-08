@@ -1,5 +1,6 @@
+
 ---
-- name: Prepare Linux monitoring environment
+- name: Deploy Linux Server Monitoring Application
   hosts: localhost
   connection: local
   become: true
@@ -14,11 +15,15 @@
           - curl
         state: present
         update_cache: yes
-    - name: Create monitoring reports directory
+
+    - name: Create monitoring application directory
       file:
         path: /opt/server-monitor
         state: directory
+        owner: elijah
+        group: elijah
         mode: '0755'
+
     - name: Deploy Python monitoring script
       copy:
         src: monitor.py
@@ -34,12 +39,28 @@
         owner: elijah
         group: elijah
         mode: '0644'
+
+    - name: Create Python virtual environment
+      command: python3 -m venv /opt/server-monitor/venv
+      args:
+        creates: /opt/server-monitor/venv/bin/python
+      become_user: elijah
+
+    - name: Install Python dependencies
+      pip:
+        requirements: /opt/server-monitor/requirements.txt
+        virtualenv: /opt/server-monitor/venv
+        virtualenv_command: python3 -m venv
+      become_user: elijah
+
     - name: Run Linux server monitoring application
       command: /opt/server-monitor/venv/bin/python /opt/server-monitor/monitor.py
+      args:
+        chdir: /opt/server-monitor
       become_user: elijah
       register: monitor_output
+      changed_when: false
 
     - name: Display monitoring results
       debug:
-
         var: monitor_output.stdout_lines
