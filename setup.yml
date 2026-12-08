@@ -1,0 +1,45 @@
+---
+- name: Prepare Linux monitoring environment
+  hosts: localhost
+  connection: local
+  become: true
+
+  tasks:
+    - name: Install required Linux packages
+      apt:
+        name:
+          - python3
+          - python3-venv
+          - git
+          - curl
+        state: present
+        update_cache: yes
+    - name: Create monitoring reports directory
+      file:
+        path: /opt/server-monitor
+        state: directory
+        mode: '0755'
+    - name: Deploy Python monitoring script
+      copy:
+        src: monitor.py
+        dest: /opt/server-monitor/monitor.py
+        owner: elijah
+        group: elijah
+        mode: '0644'
+
+    - name: Deploy Python requirements
+      copy:
+        src: requirements.txt
+        dest: /opt/server-monitor/requirements.txt
+        owner: elijah
+        group: elijah
+        mode: '0644'
+    - name: Run Linux server monitoring application
+      command: /opt/server-monitor/venv/bin/python /opt/server-monitor/monitor.py
+      become_user: elijah
+      register: monitor_output
+
+    - name: Display monitoring results
+      debug:
+
+        var: monitor_output.stdout_lines
