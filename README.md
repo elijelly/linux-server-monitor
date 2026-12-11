@@ -1,148 +1,137 @@
-
 # Linux Server Monitor
 
 A Python-based Linux system monitoring application with Ansible automation for deployment and configuration.
 
-This project was developed to build practical experience with Linux administration, Python programming, system monitoring and infrastructure automation.
+This project was developed to build practical experience with Linux administration, Python scripting, system monitoring, automation and configuration management.
 
 ## Project Overview
 
-Linux Server Monitor collects and displays system performance information, including:
+Linux Server Monitor collects and displays essential system performance information, including:
 
 - CPU usage
 - Memory usage
 - Disk usage
-- Hostname and system timestamp
+- Hostname
+- System date and time
 
-The application supports single monitoring checks and continuous monitoring. Performance information is recorded in a log file.
+The application supports both individual monitoring checks and continuous monitoring at configurable intervals.
 
-Ansible automates the deployment process, including package management, application files, Python virtual environment creation, dependency installation and application execution.
+Performance information is also recorded in a log file, providing a history of system resource usage.
+
+Ansible is used to automate application deployment and configuration.
 
 ## Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Python | Application development |
-| psutil | System performance monitoring |
-| Linux / Ubuntu | Development environment |
-| Ansible | Deployment automation |
+| psutil | System resource monitoring |
+| Linux / Ubuntu | Operating system and development environment |
+| Ansible | Deployment and configuration automation |
 | Git | Version control |
+| GitHub | Source code hosting |
 | Python venv | Dependency isolation |
 
 ## Project Structure
 
 ```text
 linux-server-monitor/
+│
 ├── monitor.py
-├── setup.yml
+├── system_monitor.log
 ├── requirements.txt
-├── .gitignore
-└── README.md
+├── README.md
+│
+├── ansible/
+│   ├── inventory.ini
+│   └── deploy.yml
+│
+└── .gitignore
 ```
 
-## Features
+## Getting Started
 
-### System Monitoring
-
-Collects CPU, memory and disk usage using Python and psutil.
-
-### Continuous Monitoring
-
-Allows the application to monitor system performance every 10 seconds.
-
-### Logging
-
-Records performance information and warnings in `system_monitor.log`.
-
-### Ansible Automation
-
-The Ansible playbook automates:
-
-1. Required Linux package checks and installation.
-2. Application directory creation.
-3. Python script deployment.
-4. Requirements file deployment.
-5. Python virtual environment creation.
-6. Python dependency installation.
-7. Application execution and output display.
-
-## Installation and Usage
-
-### Requirements
-
-- Ubuntu Linux
-- Python 3
-- Python venv
-- Git
-- Ansible
-
-### Clone the repository
+### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/elijelly/linux-server-monitor.git
 cd linux-server-monitor
 ```
 
-### Install dependencies
+### 2. Create a Python virtual environment
 
 ```bash
 python3 -m venv venv
+```
+
+### 3. Activate the environment
+
+```bash
 source venv/bin/activate
+```
+
+### 4. Install dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-### Run a single monitoring check
+### 5. Run the monitoring application
 
 ```bash
 python monitor.py
 ```
 
-### Run continuous monitoring
+The application displays system performance information and supports continuous monitoring.
 
-```bash
-python monitor.py --continuous
-```
+Press `CTRL + C` to stop continuous monitoring.
 
-Press CTRL+C to stop continuous monitoring.
+## Ansible Automation
 
-## Ansible Deployment
+Ansible is used to automate deployment and configuration tasks.
 
-The project includes an Ansible playbook called `setup.yml`.
+The automation component is designed to:
 
-Run the following command:
+- Manage application deployment.
+- Install required packages.
+- Configure the monitoring environment.
+- Reduce repetitive manual setup.
 
-```bash
-ansible-playbook -i localhost, -c local setup.yml --ask-become-pass
-```
+## Logging
 
-The playbook prepares the Linux environment, deploys the application to `/opt/server-monitor`, installs dependencies and executes a monitoring check.
+The application records performance information in `system_monitor.log`.
 
-**Note:** The current playbook uses the Linux username `elijah`. Change the ownership and execution references in `setup.yml` if deploying under a different username.
+Each monitoring entry includes:
 
-## Development Environment
+- Timestamp
+- CPU utilisation
+- Memory utilisation
+- Disk utilisation
 
-Developed and tested using:
+## Learning Objectives
 
-- Ubuntu 20.04.5 LTS
-- Windows Subsystem for Linux 2 (WSL2)
-- Python 3.8
-- Ansible Core 2.13.13
-- psutil 7.2.2
+This project provides practical experience in:
 
-This project was developed and tested in a WSL2 environment, not on a production server.
+- Linux command-line administration.
+- Python scripting and system monitoring.
+- Linux resource management.
+- Python dependency management.
+- Ansible automation.
+- Git and GitHub version control.
+- Application deployment and configuration.
 
 ## Future Improvements
 
-- Linux service management using systemd.
-- Configurable monitoring thresholds.
-- Improved error handling and reporting.
-- Automated testing.
-- Containerisation using Docker or Podman.
-- Monitoring multiple Linux systems.
+Potential improvements include:
+
+- Remote server monitoring.
+- Automated alerts when resource thresholds are exceeded.
+- Historical performance reporting.
+- Scheduled monitoring.
+- Expanded Ansible deployment capabilities.
 
 ## Author
 
-Elijah Fontugne
+**Elijah Fontugne**
 
-Computer Systems Graduate
-
+GitHub: [@elijelly](https://github.com/elijelly)
